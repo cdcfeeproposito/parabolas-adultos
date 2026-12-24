@@ -35,7 +35,7 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;
-    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   img{max-width:100%;height:auto;display:block}
   h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.12;margin:0}
   p{margin:0}
@@ -339,7 +339,7 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
   .bonus h3{font-size:1.32rem;margin-top:4px;color:#fff}
   .bonus p{color:#b9c3da;font-size:.93rem;margin-top:5px}
   .bonus .pages{margin-top:9px;font-size:.85rem;font-weight:700;color:var(--gold-soft)}
-  /* planos: Essencial (básico, preço do topo) primeiro; Completo depois, como upgrade */
+  /* planos: Completo primeiro, com destaque; Essencial (preço anunciado no topo) depois */
   .planos{background:radial-gradient(1000px 480px at 50% 0%,#1b3560 0%,var(--navy) 60%);color:#eef1f9}
   .planos .sec-head h2{color:#f4ecd8}
   .planos .sec-head h2 em{color:var(--gold2)}
@@ -402,19 +402,6 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
   .final p{color:#b9c3da;max-width:52ch;margin:14px auto 0}
   .final .hero-cta{margin-top:24px}
   footer{background:#060f22;color:#8d99b5;text-align:center;font-size:.88rem;padding:24px 20px}
-  /* sticky cta: escondida na primeira tela, só aparece depois que a pessoa
-     rola para fora do hero (classe .is-visible via JS) */
-  .sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;
-    background:rgba(10,23,48,.96);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px;
-    box-shadow:0 18px 44px rgba(0,0,0,.4);backdrop-filter:blur(6px);
-    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px);
-    transition:opacity .35s ease,transform .35s ease,visibility .35s}
-  .sticky-cta.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
-  .sticky-cta .txt{color:#e8ecf6;font-size:.9rem;line-height:1.3;flex:1;min-width:0}
-  .sticky-cta .txt b{color:var(--gold2);display:block;font-size:.98rem}
-  .sticky-cta .btn{min-height:48px;padding:12px 20px;flex:none;animation:none}
-  @media(min-width:820px){.sticky-cta{left:50%;right:auto;width:min(640px,92vw);transform:translate(-50%,16px)}
-    .sticky-cta.is-visible{transform:translate(-50%,0)}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -723,7 +710,7 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
   </div>
 </section>
 
-<!-- PLANOS: Essencial primeiro (preço anunciado no topo); Completo depois, como upgrade -->
+<!-- PLANOS: Completo primeiro, com destaque; Essencial depois -->
 <section class="planos" id="planos">
   <div class="wrap">
     <div class="sec-head">
@@ -732,6 +719,22 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
       <p>Pagamento único, sem mensalidade. A diferença entre os planos são os bônus.</p>
     </div>
     <div class="plan-grid">
+      <article class="plan featured">
+        <span class="badge">Mais completo · com os 4 bônus</span>
+        <h3>Completo</h3>
+        <p class="who">As 40 parábolas + os 4 bônus, por R$ 20 a mais.</p>
+        <p class="price">R$ 47 <small>pagamento único</small></p>
+        <ul>
+          <li><strong>Tudo do Essencial:</strong> 4 módulos, 40 parábolas</li>
+          <li><strong>Bônus:</strong> Doze Palavras Originais</li>
+          <li><strong>Bônus:</strong> Os Doze Apóstolos</li>
+          <li><strong>Bônus:</strong> As 70 Semanas de Daniel</li>
+          <li><strong>Bônus:</strong> Guia dos 150 Salmos</li>
+          <li>Acesso imediato após o pagamento</li>
+          <li>Garantia de 7 dias</li>
+        </ul>
+        <a class="btn btn-gold" data-checkout href="https://pay.kiwify.com.br/ERphunq">Quero o Completo por R$ 47</a>
+      </article>
       <article class="plan">
         <h3>Essencial</h3>
         <p class="who">Só as parábolas, direto ao ponto.</p>
@@ -746,22 +749,6 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
           <li class="off">Sem os 4 bônus</li>
         </ul>
         <a class="btn btn-navy" data-checkout href="https://pay.kiwify.com.br/LiO52lO">Quero o Essencial por R$ 27</a>
-      </article>
-      <article class="plan featured">
-        <span class="badge">Upgrade · com os 4 bônus</span>
-        <h3>Completo</h3>
-        <p class="who">As 40 parábolas + os 4 bônus, por R$ 20 a mais.</p>
-        <p class="price">R$ 47 <small>pagamento único</small></p>
-        <ul>
-          <li><strong>Tudo do Essencial:</strong> 4 módulos, 40 parábolas</li>
-          <li><strong>Bônus:</strong> Doze Palavras Originais</li>
-          <li><strong>Bônus:</strong> Os Doze Apóstolos</li>
-          <li><strong>Bônus:</strong> As 70 Semanas de Daniel</li>
-          <li><strong>Bônus:</strong> Guia dos 150 Salmos</li>
-          <li>Acesso imediato após o pagamento</li>
-          <li>Garantia de 7 dias</li>
-        </ul>
-        <a class="btn btn-gold" data-checkout href="https://pay.kiwify.com.br/ERphunq">Quero o Completo por R$ 47</a>
       </article>
     </div>
     <p class="planos-note">Checkout seguro pela <strong>Kiwify</strong>, no Pix ou cartão — Brasil e brasileiros no exterior.</p>
@@ -846,11 +833,6 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
   Entrega digital pela Kiwify · Pix ou cartão
 </footer>
 
-<div class="sticky-cta" id="stickyCta" aria-hidden="true">
-  <div class="txt"><b>As 40 parábolas de Jesus</b>Essencial R$ 27 · Completo com bônus</div>
-  <a class="btn btn-gold" href="#planos" tabindex="-1">Ver planos</a>
-</div>
-
 <script>
 (function(){
   /* repassa as UTMs do anúncio para o checkout da Kiwify, sem quebrar o link */
@@ -875,32 +857,6 @@ src="https://www.facebook.com/tr?id=1718651666267222&ev=PageView&noscript=1"></n
       setTimeout(function(){img.src=src+(src.indexOf("?")>-1?"&":"?")+"r=1";},600);
     });
   });
-  /* barra fixa: só depois que a pessoa rola para fora da primeira tela
-     (hero), para não oferecer compra antes de ler a página */
-  var sticky=document.getElementById("stickyCta");
-  var hero=document.getElementById("hero");
-  if(sticky&&hero){
-    var stickyLink=sticky.querySelector("a");
-    var setSticky=function(show){
-      sticky.classList.toggle("is-visible",show);
-      sticky.setAttribute("aria-hidden",show?"false":"true");
-      if(stickyLink){
-        if(show)stickyLink.removeAttribute("tabindex");
-        else stickyLink.setAttribute("tabindex","-1");
-      }
-    };
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(entries){
-        setSticky(!entries[0].isIntersecting);
-      },{threshold:0}).observe(hero);
-    }else{
-      var onScroll=function(){
-        setSticky(window.scrollY>hero.offsetHeight);
-      };
-      window.addEventListener("scroll",onScroll,{passive:true});
-      onScroll();
-    }
-  }
   /* animação dos livros: roda de cara, pausa fora da tela */
   var stage=document.getElementById("booksStage");
   if(stage&&"IntersectionObserver" in window){
